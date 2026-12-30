@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0B2B33">
+  <title>Rodrigo — Perfil Polifacético &amp; Multidisciplinario | Barista de Especialidad, Estudiante de Programación (Back-End) &amp; Formación Técnica</title>
+  <meta name="description" content="Portafolio de Rodrigo, perfil polifacético y multidisciplinario en Buenos Aires: barista de especialidad con 3 años de experiencia, estudiante de Programación con foco en Back-End y Ciberseguridad, y formación técnica en construcciones.">
+  <meta name="author" content="Rodrigo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Rodrigo — Perfil Polifacético &amp; Multidisciplinario | Barista de Especialidad, Estudiante de Programación (Back-End) &amp; Formación Técnica">
+  <meta property="og:description" content="Barista de especialidad, estudiante de Back-End y Ciberseguridad, y Maestro Mayor de Obras. Conocé mi trayectoria y hablemos.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B2B33'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='42' text-anchor='middle' fill='%23ffffff'%3ER%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Rodrigo",
+      "jobTitle": "Perfil Polifacético & Multidisciplinario | Barista de Especialidad, Estudiante de Programación (Back-End) & Formación Técnica",
+      "email": "mailto:pd.rodrigo7@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "sameAs": [
+        "https://github.com/RODRIGO-float",
+        "https://discord.com/users/1451088815375781921"
+      ],
+      "knowsAbout": [
+        "Café de especialidad",
+        "Barismo",
+        "Desarrollo Back-End",
+        "Bases de datos",
+        "Ciberseguridad",
+        "Dibujo técnico",
+        "Construcciones"
+      ]
+    }
+  </script>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0B2B33',
+            graphite: '#334155',
+            mist: '#F8FAFC'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Marcamos que JS está activo antes de pintar, para las animaciones de aparición -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* ============================================================
+       BASE Y TOKENS
+       ============================================================ */
+    :root {
+      --ink: #0B2B33;
+      --graphite: #334155;
+      --mist: #F8FAFC;
+      --white: #FFFFFF;
+      --line: rgba(11, 43, 51, 0.10);
+      --line-soft: rgba(11, 43, 51, 0.06);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --header-h: 4.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      :root { --header-h: 5.25rem; }
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 1.5rem);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--graphite);
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    [hidden] { display: none !important; }
+
+    ::selection { background: var(--ink); color: #FFFFFF; }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .dark-surface :focus-visible,
+    .site-footer :focus-visible {
+      outline-color: #FFFFFF;
+    }
+
+    .container-x {
+      width: 100%;
+      max-width: 78rem;
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+    }
+
+    @media (min-width: 640px) { .container-x { padding-inline: 2.5rem; } }
+    @media (min-width: 1024px) { .container-x { padding-inline: 3rem; } }
+
+    .section-pad { padding-block: clamp(5.5rem, 9.5vw, 8.75rem); }
+
+    .heading-balance { text-wrap: balance; }
+
+    /* ============================================================
+       REVELADO AL HACER SCROLL (Intersection Observer)
+       ============================================================ */
+    html.js [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.9s var(--ease) var(--delay, 0ms),
+        transform 0.9s var(--ease) var(--delay, 0ms);
+    }
+
+    html.js [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       ACCESIBILIDAD
+       ============================================================ */
+    #contenido:focus { outline: none; }
+
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: 1rem;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0 1.25rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    /* ============================================================
+       HEADER / NAVEGACIÓN
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      border-bottom: 1px solid transparent;
+      transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .site-header.is-scrolled,
+    .site-header.menu-open {
+      background-color: rgba(255, 255, 255, 0.88);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      backdrop-filter: blur(18px) saturate(1.4);
+      border-bottom-color: rgba(11, 43, 51, 0.08);
+      box-shadow: 0 14px 36px -30px rgba(11, 43, 51, 0.45);
+    }
+
+    .site-header.menu-open { background-color: rgba(255, 255, 255, 0.96); }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding-block: 0.3rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 0.65rem;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 2.3rem;
+      height: 2.3rem;
+      padding-bottom: 2px;
+      border-radius: 0.78rem;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1;
+      box-shadow: 0 8px 18px -12px rgba(11, 43, 51, 0.65);
+      transition: transform 0.45s var(--ease);
+    }
+
+    .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.03); }
+
+    .brand-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      padding: 0.35rem 0;
+      color: rgba(51, 65, 85, 0.88);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 1.5px;
+      border-radius: 2px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.38s var(--ease);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active { color: var(--ink); }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after { transform: scaleX(1); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 2.6rem;
+      padding: 0 1.15rem 0 1.3rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      box-shadow: 0 14px 28px -18px rgba(11, 43, 51, 0.8);
+      transition:
+        background-color 0.3s ease,
+        transform 0.35s var(--ease),
+        box-shadow 0.35s ease;
+    }
+
+    .nav-cta:hover {
+      background: rgba(11, 43, 51, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px -16px rgba(11, 43, 51, 0.7);
+    }
+
+    .nav-cta svg { transition: transform 0.35s var(--ease); }
+    .nav-cta:hover svg { transform: translate(2px, -2px); }
+    .nav-cta.is-active {
+      box-shadow:
+        0 0 0 3px rgba(11, 43, 51, 0.12),
+        0 14px 28px -18px rgba(11, 43, 51, 0.8);
+    }
+
+    .menu-toggle {
+      position: relative;
+      z-index: 60;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 2.8rem;
+      height: 2.8rem;
+      border: 1px solid rgba(11, 43, 51, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .menu-toggle:hover {
+      background: #FFFFFF;
+      border-color: rgba(11, 43, 51, 0.3);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.4s var(--ease), width 0.4s var(--ease);
+    }
+
+    .menu-toggle span:nth-child(2) { width: 13px; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { width: 18px; transform: translateY(-3.75px) rotate(-45deg); }
+
+    /* Menú móvil */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      padding: calc(var(--header-h) + 1.75rem) 1.5rem 2rem;
+      overflow-y: auto;
+      background: #FFFFFF;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition:
+        opacity 0.35s ease,
+        transform 0.5s var(--ease),
+        visibility 0s linear 0.4s;
+    }
+
+    .mobile-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      transition:
+        opacity 0.35s ease,
+        transform 0.5s var(--ease),
+        visibility 0s linear 0s;
+    }
+
+    .mobile-menu-watermark {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .mobile-menu-watermark span {
+      position: absolute;
+      right: -1.5rem;
+      bottom: -5.5rem;
+      color: rgba(11, 43, 51, 0.035);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 22rem;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-menu { display: none; }
+      .menu-toggle { display: none; }
+    }
+
+    .mobile-menu-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      width: 100%;
+      max-width: 30rem;
+      margin-inline: auto;
+    }
+
+    .mobile-link {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid rgba(11, 43, 51, 0.09);
+      color: var(--ink);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.9rem, 6.4vw, 2.45rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 0.45s ease,
+        transform 0.45s var(--ease),
+        padding-left 0.35s var(--ease);
+    }
+
+    .mobile-menu.is-open .mobile-link {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: calc(70ms + var(--i, 0) * 55ms);
+    }
+
+    .mobile-link:hover,
+    .mobile-link.is-active { padding-left: 0.35rem; }
+
+    .mobile-link-index {
+      color: rgba(11, 43, 51, 0.65);
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      transform: translateY(-0.55em);
+      transition: color 0.25s ease;
+    }
+
+    .mobile-link.is-active .mobile-link-index { color: var(--ink); }
+
+    .mobile-link.is-active::after {
+      content: "";
+      flex: none;
+      align-self: center;
+      width: 6px;
+      height: 6px;
+      margin-left: auto;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    .mobile-menu-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: auto;
+      padding-top: 2rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s var(--ease);
+    }
+
+    .mobile-menu.is-open .mobile-menu-footer {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.42s;
+    }
+
+    /* ============================================================
+       BOTONES
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 3.5rem;
+      padding: 0 1.75rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        transform 0.35s var(--ease),
+        box-shadow 0.35s ease,
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .btn svg { flex: none; transition: transform 0.35s var(--ease); }
+    .btn:active { transform: translateY(0) scale(0.985); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 18px 34px -22px rgba(11, 43, 51, 0.85);
+    }
+
+    .btn-primary:hover {
+      background: rgba(11, 43, 51, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 22px 36px -18px rgba(11, 43, 51, 0.65);
+    }
+
+    .btn-primary:hover .btn-arrow { transform: translate(3px, -3px); }
+    .btn-primary:hover .btn-arrow-down,
+    .btn-outline:hover .btn-arrow-down { transform: translateY(3px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(11, 43, 51, 0.32);
+    }
+
+    .btn-outline:hover {
+      background: var(--mist);
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       ETIQUETAS DE SECCIÓN
+       ============================================================ */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.875rem;
+      color: rgba(11, 43, 51, 0.7);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.55;
+    }
+
+    .section-label--center::after {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.55;
+    }
+
+    .section-label--light { color: rgba(255, 255, 255, 0.68); }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero-section {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-top: calc(var(--header-h) + 3rem);
+      padding-bottom: clamp(4.5rem, 7vh, 6.5rem);
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(55% 58% at 82% 36%, #F8FAFC 0%, rgba(248, 250, 252, 0) 72%);
+      pointer-events: none;
+    }
+
+    @media (max-width: 1023px) {
+      .hero-section {
+        min-height: auto;
+        padding-top: calc(var(--header-h) + 2.5rem);
+        padding-bottom: 5.5rem;
+      }
+    }
+
+    .hero-art-wrap { position: relative; isolation: isolate; }
+
+    .hero-art-offset {
+      position: absolute;
+      inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+      z-index: -1;
+      border: 1px solid rgba(11, 43, 51, 0.12);
+      border-radius: 2rem;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .hero-art-offset {
+        inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+        border-radius: 2.5rem;
+      }
+    }
+
+    .hero-art-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid rgba(11, 43, 51, 0.09);
+      border-radius: 2rem;
+      background-color: var(--mist);
+      background-image:
+        linear-gradient(rgba(11, 43, 51, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11, 43, 51, 0.045) 1px, transparent 1px);
+      background-position: center;
+      background-size: 44px 44px;
+      box-shadow:
+        0 34px 76px -46px rgba(11, 43, 51, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    @media (min-width: 640px) {
+      .hero-art-frame { border-radius: 2.25rem; }
+    }
+
+    .hero-monogram {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      z-index: 2;
+      color: var(--ink);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(11.5rem, 26vw, 18rem);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      line-height: 0.8;
+      transform: translate(-50%, -50%);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-index-card {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      z-index: 3;
+      padding: 0.45rem;
+      border: 1px solid rgba(11, 43, 51, 0.08);
+      border-radius: 1.35rem;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 50px -30px rgba(11, 43, 51, 0.45);
+    }
+
+    @media (min-width: 640px) {
+      .hero-index-card {
+        right: 1.15rem;
+        bottom: 1.15rem;
+        left: 1.15rem;
+        padding: 0.5rem;
+        border-radius: 1.45rem;
+      }
+    }
+
+    .hero-index-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.55rem 0.65rem;
+    }
+
+    .hero-index-icon {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.8rem;
+      background: rgba(11, 43, 51, 0.055);
+      color: var(--ink);
+    }
+
+    .hero-index-title {
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      line-height: 1.3;
+    }
+
+    .hero-index-sub {
+      margin-top: 0.1rem;
+      color: rgba(51, 65, 85, 0.78);
+      font-size: 0.66rem;
+      line-height: 1.45;
+    }
+
+    .hero-index-num {
+      margin-left: auto;
+      color: rgba(11, 43, 51, 0.25);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .hero-index-divider {
+      height: 1px;
+      margin: 0 0.75rem;
+      background: rgba(11, 43, 51, 0.07);
+    }
+
+    .hero-stamp {
+      position: absolute;
+      top: -0.9rem;
+      right: -0.65rem;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      width: 6.1rem;
+      height: 6.1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow:
+        0 18px 34px -16px rgba(11, 43, 51, 0.6),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    @media (min-width: 640px) {
+      .hero-stamp {
+        top: -1.35rem;
+        right: -1.35rem;
+        width: 7rem;
+        height: 7rem;
+      }
+    }
+
+    .hero-stamp-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: stamp-spin 28s linear infinite;
+    }
+
+    .hero-stamp-center {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.45rem;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    @keyframes stamp-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       SOBRE MÍ
+       ============================================================ */
+    .dropcap::first-letter {
+      float: left;
+      padding: 0.08em 0.12em 0 0;
+      color: var(--ink);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 3.55em;
+      font-weight: 600;
+      line-height: 0.82;
+    }
+
+    .story-quote {
+      margin-top: 2.5rem;
+      padding: 0.25rem 0 0.25rem 1.5rem;
+      border-left: 2px solid var(--ink);
+      color: var(--ink);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.3rem, 2vw, 1.6rem);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.48;
+      text-wrap: pretty;
+    }
+
+    /* ============================================================
+       TRAYECTORIA / LÍNEA DE TIEMPO
+       ============================================================ */
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      column-gap: 0.9rem;
+      padding-bottom: 2.75rem;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-aside { display: none; }
+
+    .timeline-rail { position: relative; display: block; }
+
+    .timeline-rail::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: -2.75rem;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(11, 43, 51, 0.2), rgba(11, 43, 51, 0.08));
+      transform: translateX(-50%);
+    }
+
+    .timeline-item:first-child .timeline-rail::before { top: 7px; }
+
+    .timeline-item:last-child .timeline-rail::before {
+      bottom: auto;
+      height: 7px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 999px;
+      background: var(--ink);
+      box-shadow:
+        0 0 0 5px #FFFFFF,
+        0 0 0 6px rgba(11, 43, 51, 0.12);
+      transform: translateX(-50%);
+    }
+
+    @media (min-width: 1024px) {
+      .timeline-item {
+        grid-template-columns: 14.5rem 4.5rem minmax(0, 1fr);
+        column-gap: 0;
+        padding-bottom: 3.75rem;
+      }
+
+      .timeline-aside {
+        display: block;
+        padding-top: 2rem;
+        padding-right: 1.5rem;
+      }
+
+      .timeline-rail::before { bottom: -3.75rem; }
+      .timeline-item:first-child .timeline-rail::before { top: 44px; }
+
+      .timeline-item:last-child .timeline-rail::before {
+        bottom: auto;
+        height: 44px;
+      }
+
+      .timeline-dot {
+        top: 36px;
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+    .timeline-index {
+      display: block;
+      color: rgba(11, 43, 51, 0.5);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 3.5rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .timeline-kicker {
+      margin-top: 1.1rem;
+      color: rgba(11, 43, 51, 0.72);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .timeline-meta {
+      margin-top: 0.45rem;
+      color: rgba(51, 65, 85, 0.78);
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    .timeline-card {
+      padding: 1.4rem;
+      border: 1px solid rgba(11, 43, 51, 0.08);
+      border-radius: 1.65rem;
+      background: var(--mist);
+      transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.4s var(--ease);
+    }
+
+    @media (min-width: 640px) {
+      .timeline-card {
+        padding: 2rem;
+        border-radius: 1.8rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .timeline-card { padding: 2.25rem 2.5rem; }
+    }
+
+    .timeline-card:hover {
+      border-color: rgba(11, 43, 51, 0.13);
+      background: #FFFFFF;
+      box-shadow: 0 28px 60px -40px rgba(11, 43, 51, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .timeline-icon {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 3.25rem;
+      height: 3.25rem;
+      border-radius: 1rem;
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 14px 26px -18px rgba(11, 43, 51, 0.75);
+      transition: transform 0.45s var(--ease);
+    }
+
+    .timeline-card:hover .timeline-icon { transform: rotate(-4deg) scale(1.03); }
+
+    .timeline-title {
+      color: var(--ink);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.65rem, 2.3vw, 2.15rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.16;
+      text-wrap: balance;
+    }
+
+    .timeline-subtitle {
+      margin-top: 0.45rem;
+      color: rgba(11, 43, 51, 0.68);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.02rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .timeline-desc {
+      margin-top: 1.35rem;
+      color: var(--graphite);
+      font-size: 0.94rem;
+      line-height: 1.82;
+    }
+
+    .timeline-lists {
+      display: grid;
+      gap: 1.75rem;
+      margin-top: 1.75rem;
+      padding-top: 1.65rem;
+      border-top: 1px solid rgba(11, 43, 51, 0.09);
+    }
+
+    @media (min-width: 640px) {
+      .timeline-lists {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.75rem 2rem;
+      }
+    }
+
+    .timeline-list-title {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.95rem;
+      color: rgba(11, 43, 51, 0.68);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .timeline-list-title svg {
+      width: 0.95rem;
+      height: 0.95rem;
+      color: var(--ink);
+      opacity: 0.75;
+    }
+
+    .timeline-points { display: grid; gap: 0.7rem; }
+
+    .timeline-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      color: var(--graphite);
+      font-size: 0.855rem;
+      line-height: 1.65;
+    }
+
+    .timeline-points svg {
+      flex: none;
+      width: 0.85rem;
+      height: 0.85rem;
+      margin-top: 0.33rem;
+      color: var(--ink);
+      opacity: 0.62;
+    }
+
+    /* ============================================================
+       HABILIDADES
+       ============================================================ */
+    .skill-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 1.75rem;
+      overflow: hidden;
+      border: 1px solid rgba(11, 43, 51, 0.08);
+      border-radius: 1.75rem;
+      background: #FFFFFF;
+      transition:
+        transform 0.45s var(--ease),
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+    }
+
+    @media (min-width: 640px) { .skill-card { padding: 2rem; } }
+
+    .skill-card:hover {
+      border-color: rgba(11, 43, 51, 0.16);
+      box-shadow: 0 30px 60px -38px rgba(11, 43, 51, 0.38);
+      transform: translateY(-5px);
+    }
+
+    .skill-card--dark {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 30px 60px -34px rgba(11, 43, 51, 0.65);
+    }
+
+    .skill-card--dark:hover {
+      border-color: var(--ink);
+      box-shadow: 0 36px 70px -34px rgba(11, 43, 51, 0.8);
+    }
+
+    .skill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .skill-icon {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 3.4rem;
+      height: 3.4rem;
+      border: 1px solid rgba(11, 43, 51, 0.06);
+      border-radius: 1.05rem;
+      background: var(--mist);
+      color: var(--ink);
+    }
+
+    .skill-card--dark .skill-icon {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .skill-index {
+      color: rgba(11, 43, 51, 0.5);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.6rem;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .skill-card--dark .skill-index { color: rgba(255, 255, 255, 0.45); }
+
+    .skill-title {
+      color: var(--ink);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.55rem, 2.1vw, 1.9rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    .skill-card--dark .skill-title { color: #FFFFFF; }
+
+    .skill-desc {
+      margin-top: 1rem;
+      color: var(--graphite);
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+
+    .skill-card--dark .skill-desc { color: rgba(255, 255, 255, 0.7); }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(11, 43, 51, 0.08);
+    }
+
+    .skill-card--dark .skill-tags { border-top-color: rgba(255, 255, 255, 0.12); }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid rgba(11, 43, 51, 0.12);
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.7);
+      color: rgba(11, 43, 51, 0.88);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.2;
+      transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s var(--ease);
+    }
+
+    .skill-tag:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .skill-card--dark .skill-tag {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .skill-card--dark .skill-tag:hover {
+      border-color: #FFFFFF;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .skill-foot {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: auto;
+      padding-top: 1.75rem;
+      color: rgba(11, 43, 51, 0.66);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+
+    .skill-foot::before {
+      content: "";
+      flex: none;
+      width: 0.38rem;
+      height: 0.38rem;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .skill-card--dark .skill-foot { color: rgba(255, 255, 255, 0.55); }
+
+    /* ============================================================
+       CONTACTO
+       ============================================================ */
+    .contact-section {
+      position: relative;
+      overflow: hidden;
+      padding-top: clamp(5.5rem, 9vw, 8.5rem);
+      padding-bottom: clamp(4.5rem, 7vw, 6.5rem);
+      background-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .contact-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #0B2B33 0%, rgba(11, 43, 51, 0) 88%);
+      mask-image: linear-gradient(to bottom, #0B2B33 0%, rgba(11, 43, 51, 0) 88%);
+    }
+
+    .contact-glow {
+      position: absolute;
+      top: -260px;
+      right: -160px;
+      width: 38rem;
+      height: 38rem;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 68%);
+      pointer-events: none;
+    }
+
+    .contact-channel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1.1rem;
+      background: rgba(255, 255, 255, 0.045);
+      color: #FFFFFF;
+      font-family: inherit;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.35s var(--ease);
+    }
+
+    @media (min-width: 640px) {
+      .contact-channel { gap: 1rem; padding: 1rem 1.15rem; }
+    }
+
+    .contact-channel:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.085);
+    }
+
+    .contact-channel[href]:hover { transform: translateX(4px); }
+
+    .contact-icon {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      color: #FFFFFF;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .contact-channel:hover .contact-icon {
+      border-color: #FFFFFF;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .contact-arrow {
+      flex: none;
+      color: rgba(255, 255, 255, 0.6);
+      transition: transform 0.35s var(--ease), color 0.3s ease;
+    }
+
+    .contact-channel[href]:hover .contact-arrow {
+      color: #FFFFFF;
+      transform: translate(2px, -2px);
+    }
+
+    .copy-state { display: inline-flex; flex: none; align-items: center; }
+
+    .copy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      white-space: nowrap;
+      transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.35s var(--ease);
+    }
+
+    .contact-channel:hover .copy-badge {
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .copy-badge--done,
+    .contact-channel:hover .copy-badge--done {
+      border-color: #FFFFFF;
+      background: #FFFFFF;
+      color: var(--ink);
+      animation: badge-pop 0.38s var(--ease);
+    }
+
+    .copy-badge--error,
+    .contact-channel:hover .copy-badge--error {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: transparent;
+      color: #FFFFFF;
+    }
+
+    @keyframes badge-pop {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 520px) {
+      .contact-channel--copy { flex-wrap: wrap; row-gap: 0.75rem; }
+      .contact-channel--copy .copy-state {
+        width: 100%;
+        padding-left: calc(2.6rem + 0.9rem);
+      }
+    }
+
+    .contact-form-card {
+      border-radius: 2rem;
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 44px 90px -42px rgba(11, 43, 51, 0.65);
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: rgba(11, 43, 51, 0.72);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .field-input {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(11, 43, 51, 0.12);
+      border-radius: 0.95rem;
+      background: var(--mist);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .field-input::placeholder { color: rgba(51, 65, 85, 0.58); }
+
+    .field-input:hover { border-color: rgba(11, 43, 51, 0.24); }
+
+    .field-input:focus {
+      border-color: var(--ink);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(11, 43, 51, 0.06);
+    }
+
+    .field-input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .field-input.is-invalid {
+      border-color: var(--ink);
+      background: rgba(11, 43, 51, 0.035);
+      box-shadow: 0 0 0 3px rgba(11, 43, 51, 0.05);
+    }
+
+    textarea.field-input {
+      min-height: 8.5rem;
+      resize: vertical;
+    }
+
+    .field-error {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .field-error svg {
+      flex: none;
+      width: 0.95rem;
+      height: 0.95rem;
+      margin-top: 0.1rem;
+    }
+
+    .form-status {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(11, 43, 51, 0.12);
+      border-radius: 1rem;
+      background: rgba(11, 43, 51, 0.055);
+      color: var(--ink);
+    }
+
+    .form-status svg {
+      flex: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-top: 0.12rem;
+    }
+
+    .form-status p {
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .form-status.is-visible { animation: status-pop 0.45s var(--ease); }
+
+    @keyframes status-pop {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .site-footer { background: var(--ink); }
+
+    .site-footer a { border-radius: 999px; }
+
+    /* ============================================================
+       MOVIMIENTO REDUCIDO
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      html.js [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .hero-stamp-ring { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-graphite antialiased">
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header id="site-header" class="site-header">
+    <div class="container-x flex h-[4.5rem] items-center justify-between gap-6 lg:h-[5.25rem]">
+      <a id="brand-link" href="#inicio" class="brand" aria-label="Rodrigo — Volver al inicio">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-name">Rodrigo</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link is-active" data-nav-link>Inicio</a>
+        <a href="#sobre-mi" class="nav-link" data-nav-link>Sobre mí</a>
+        <a href="#trayectoria" class="nav-link" data-nav-link>Trayectoria</a>
+        <a href="#habilidades" class="nav-link" data-nav-link>Habilidades</a>
+        <a href="#contacto" class="nav-cta" data-nav-link>
+          Contacto
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+          </svg>
+        </a>
+      </nav>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <!-- ============================================================
+       MENÚ MÓVIL
+       ============================================================ -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true" inert>
+    <div class="mobile-menu-watermark" aria-hidden="true"><span>R</span></div>
+    <div class="mobile-menu-inner">
+      <nav class="flex flex-1 flex-col" aria-label="Navegación móvil">
+        <a href="#inicio" class="mobile-link is-active" data-nav-link style="--i: 0">
+          <span class="mobile-link-index" aria-hidden="true">01</span>Inicio
+        </a>
+        <a href="#sobre-mi" class="mobile-link" data-nav-link style="--i: 1">
+          <span class="mobile-link-index" aria-hidden="true">02</span>Sobre mí
+        </a>
+        <a href="#trayectoria" class="mobile-link" data-nav-link style="--i: 2">
+          <span class="mobile-link-index" aria-hidden="true">03</span>Trayectoria
+        </a>
+        <a href="#habilidades" class="mobile-link" data-nav-link style="--i: 3">
+          <span class="mobile-link-index" aria-hidden="true">04</span>Habilidades
+        </a>
+        <a href="#contacto" class="mobile-link" data-nav-link style="--i: 4">
+          <span class="mobile-link-index" aria-hidden="true">05</span>Contacto
+        </a>
+
+        <div class="mobile-menu-footer">
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/65">¿Hablamos?</p>
+        <a href="mailto:pd.rodrigo7@gmail.com" class="w-fit font-serif text-[1.3rem] italic leading-tight text-ink underline decoration-ink/20 underline-offset-4 transition-colors hover:decoration-ink">
+          pd.rodrigo7@gmail.com
+        </a>
+        <div class="mt-1 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-graphite">
+          <a href="https://github.com/RODRIGO-float" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[2.75rem] items-center gap-1.5 transition-colors hover:text-ink">
+            GitHub
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a href="https://discord.com/users/1451088815375781921" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[2.75rem] items-center gap-1.5 transition-colors hover:text-ink">
+            Discord
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <p class="mt-3 text-[11px] text-graphite/75">Buenos Aires, Argentina</p>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <main id="contenido" data-page-region tabindex="-1">
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section id="inicio" class="hero-section" aria-labelledby="hero-title">
+      <div class="container-x relative z-10">
+        <div class="grid items-center gap-y-16 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-14">
+
+          <!-- Texto principal -->
+          <div class="lg:col-span-7">
+            <p class="flex items-center gap-3 text-[10.5px] font-bold uppercase tracking-[0.22em] text-ink/65" data-reveal>
+              <span class="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true"></span>
+              Portafolio · Buenos Aires, Argentina
+            </p>
+
+            <h1 id="hero-title" class="mt-6 font-serif text-[clamp(3.7rem,8vw,7.25rem)] font-normal leading-[0.9] tracking-[-0.035em] text-ink" data-reveal style="--delay: 70ms">
+              <span class="block">Hola, soy</span>
+              <span class="block font-medium italic">Rodrigo<span class="font-normal not-italic text-ink/30">.</span></span>
+            </h1>
+
+            <p class="mt-7 max-w-[35rem] font-serif text-[clamp(1.3rem,2.05vw,1.75rem)] leading-[1.42] tracking-[-0.01em] text-ink" data-reveal style="--delay: 140ms">
+              De los planos y el café de especialidad <em class="italic">al código y la ciberseguridad.</em>
+            </p>
+
+            <p class="mt-6 max-w-[33rem] text-[0.98rem] leading-[1.85] text-graphite sm:text-[1.03rem]" data-reveal style="--delay: 200ms">
+              Soy barista de especialidad con <strong class="font-semibold text-ink">3 años de experiencia</strong> y hoy combino el oficio de la barra con mi formación universitaria en Programación. Mi proyección está puesta en el desarrollo <strong class="font-semibold text-ink"><span class="whitespace-nowrap">Back-End</span></strong>, sin soltar lo que más disfruto: el café bien hecho.
+            </p>
+
+            <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center" data-reveal style="--delay: 260ms">
+              <a href="#contacto" class="btn btn-primary w-full sm:w-auto">
+                Contactame
+                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/>
+                  <path d="M7 7h10v10"/>
+                </svg>
+              </a>
+              <a href="#trayectoria" class="btn btn-outline w-full sm:w-auto">
+                Ver trayectoria
+                <svg class="btn-arrow-down" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"/>
+                  <path d="m19 12-7 7-7-7"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="mt-11 grid max-w-[35rem] grid-cols-3 gap-4 border-t border-ink/10 pt-6 sm:gap-6" data-reveal style="--delay: 320ms">
+              <div>
+                <p class="font-serif text-[2rem] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[2.25rem]">3</p>
+                <p class="mt-2.5 text-[11px] leading-[1.55] text-graphite/80 sm:text-xs">años en café de especialidad</p>
+              </div>
+              <div>
+                <p class="font-serif text-[2rem] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[2.25rem]">2</p>
+                <p class="mt-2.5 text-[11px] leading-[1.55] text-graphite/80 sm:text-xs">cursos certificados de barista</p>
+              </div>
+              <div>
+                <p class="font-serif text-[2rem] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[2.25rem]">6</p>
+                <p class="mt-2.5 text-[11px] leading-[1.55] text-graphite/80 sm:text-xs">años de formación técnica</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Composición visual -->
+          <div class="hero-art-wrap mx-auto w-full max-w-[26.5rem] lg:col-span-5 lg:mr-0 xl:max-w-[27.5rem]" data-reveal style="--delay: 160ms" role="group" aria-label="Resumen visual de los tres pilares de Rodrigo">
+            <span class="hero-art-offset" aria-hidden="true"></span>
+
+            <div class="hero-art-frame">
+              <svg class="absolute inset-0 h-full w-full" viewBox="0 0 480 600" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                <circle cx="334" cy="176" r="152" stroke="#0B2B33" stroke-opacity=".055" stroke-width="1"/>
+                <circle cx="334" cy="176" r="136" stroke="#0B2B33" stroke-opacity=".14" stroke-width="1.2"/>
+                <circle cx="334" cy="176" r="118" stroke="#0B2B33" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2.5 7.5" stroke-linecap="round"/>
+                <path d="M40 96v330" stroke="#0B2B33" stroke-opacity=".16"/>
+                <path d="M30 96h20M30 261h20M30 426h20" stroke="#0B2B33" stroke-opacity=".32"/>
+                <path d="M40 150h28M40 310h20M40 404h34" stroke="#0B2B33" stroke-opacity=".13"/>
+                <path d="M396 292c20 30 16 72-8 98" stroke="#0B2B33" stroke-opacity=".18" stroke-linecap="round" stroke-dasharray="2 7"/>
+                <path d="M58 348c18-16 36-16 54 0" stroke="#0B2B33" stroke-opacity=".18" stroke-linecap="round"/>
+                <path d="M420 58c12 0 22 10 22 22" stroke="#0B2B33" stroke-opacity=".22" stroke-linecap="round"/>
+                <path d="M432 46c18 2 32 16 34 34" stroke="#0B2B33" stroke-opacity=".12" stroke-linecap="round"/>
+              </svg>
+
+              <div class="absolute left-6 top-6 z-[2] flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true"></span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-ink/70">Perfil polifacético</span>
+              </div>
+
+              <span class="hero-monogram" aria-hidden="true">R</span>
+
+              <div class="hero-index-card">
+                <div class="hero-index-row">
+                  <span class="hero-index-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="hero-index-title">Barista de especialidad</p>
+                    <p class="hero-index-sub">3 años de experiencia</p>
+                  </div>
+                  <span class="hero-index-num hidden sm:block" aria-hidden="true">01</span>
+                </div>
+                <div class="hero-index-divider" aria-hidden="true"></div>
+                <div class="hero-index-row">
+                  <span class="hero-index-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="hero-index-title"><span class="whitespace-nowrap">Back-End</span> en formación</p>
+                    <p class="hero-index-sub">Tecnicatura en Programación</p>
+                  </div>
+                  <span class="hero-index-num hidden sm:block" aria-hidden="true">02</span>
+                </div>
+                <div class="hero-index-divider" aria-hidden="true"></div>
+                <div class="hero-index-row">
+                  <span class="hero-index-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="hero-index-title">Maestro Mayor de Obras</p>
+                    <p class="hero-index-sub">6 años de formación técnica</p>
+                  </div>
+                  <span class="hero-index-num hidden sm:block" aria-hidden="true">03</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-stamp" aria-hidden="true">
+              <svg class="hero-stamp-ring" viewBox="0 0 120 120">
+                <defs>
+                  <path id="stamp-circle" d="M 60,60 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"/>
+                </defs>
+                <text fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="600" letter-spacing="1.45">
+                  <textPath href="#stamp-circle" startOffset="0">CAFÉ DE ESPECIALIDAD · BACK-END · PLANOS · </textPath>
+                </text>
+              </svg>
+              <span class="hero-stamp-center">R.</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ============================================================
+         SOBRE MÍ
+         ============================================================ -->
+    <section id="sobre-mi" class="section-pad relative bg-mist" aria-labelledby="about-title">
+      <div class="container-x">
+        <div class="grid gap-y-12 lg:grid-cols-12 lg:gap-x-16">
+
+          <div class="lg:sticky lg:top-32 lg:col-span-5 lg:self-start" data-reveal>
+            <p class="section-label">01 — Sobre mí</p>
+            <h2 id="about-title" class="heading-balance mt-5 font-serif text-[clamp(2.5rem,4.5vw,4rem)] font-medium leading-[1.06] tracking-[-0.028em] text-ink">
+              La precisión también se aprende <em class="font-normal italic">sirviendo un café.</em>
+            </h2>
+            <p class="mt-6 max-w-[23rem] font-serif text-[1.15rem] italic leading-[1.6] text-ink/65">
+              Y se entiende mejor cuando mirás un plano o escribís una línea de código.
+            </p>
+
+            <div class="mt-10 hidden items-center gap-4 lg:flex">
+              <span class="font-serif text-[1.85rem] italic leading-none text-ink/80">Rodrigo</span>
+              <span class="h-px flex-1 bg-ink/10" aria-hidden="true"></span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/65">Buenos Aires</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7" data-reveal style="--delay: 120ms">
+            <div class="space-y-6 text-[1rem] leading-[1.9] text-graphite sm:text-[1.055rem]">
+              <p class="dropcap">
+                Mi recorrido no fue en línea recta, y esa es justamente la parte que más me gusta. Pasé seis años en una escuela técnica formándome como Maestro Mayor de Obras, donde aprendí a leer planos, a pensar en estructuras y a entender que los detalles más pequeños sostienen todo lo demás.
+              </p>
+              <p>
+                Después llegó el café. Hace tres años trabajo en barra, me formé con los cursos certificados de Barista Inicial y Práctico, y encontré en la especialidad un oficio que combina precisión, hospitalidad y ritmo. Ahí aprendí a calibrar, a extraer, a texturizar la leche y, sobre todo, a sostener la calidad cuando la barra no para.
+              </p>
+              <p>
+                Hoy estoy en un momento que disfruto mucho: sigo trabajando en gastronomía, que es donde quiero seguir creciendo, mientras curso la Tecnicatura en Programación con foco en <span class="whitespace-nowrap">Back-End</span> y Ciberseguridad. Me atraen la lógica de los sistemas, las bases de datos, la arquitectura de servidores y la seguridad informática.
+              </p>
+              <p>
+                Mi meta es clara: <strong class="font-semibold text-ink">terminar la universidad, seguir formándome y construir una carrera que una la precisión técnica con la mirada humana.</strong>
+              </p>
+            </div>
+
+            <blockquote class="story-quote">
+              “Porque servir un buen café y escribir código limpio tienen algo en común: ambos exigen atención, método y ganas de hacer las cosas bien.”
+            </blockquote>
+
+            <div class="mt-10 grid gap-6 border-t border-ink/10 pt-7 sm:grid-cols-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/65">Hoy</p>
+                <p class="mt-2 text-[0.8rem] leading-[1.65] text-graphite/90">Barista de especialidad y estudiante de Programación.</p>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/65">Foco</p>
+                <p class="mt-2 text-[0.8rem] leading-[1.65] text-graphite/90">Desarrollo Back-End, bases de datos y ciberseguridad.</p>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/65">Meta</p>
+                <p class="mt-2 text-[0.8rem] leading-[1.65] text-graphite/90">Graduarme y seguir creciendo profesionalmente.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ============================================================
+         TRAYECTORIA / EXPERIENCIA
+         ============================================================ -->
+    <section id="trayectoria" class="section-pad relative bg-white" aria-labelledby="timeline-title">
+      <div class="container-x">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div class="lg:col-span-7" data-reveal>
+            <p class="section-label">02 — Trayectoria</p>
+            <h2 id="timeline-title" class="heading-balance mt-5 font-serif text-[clamp(2.5rem,4.6vw,4.1rem)] font-medium leading-[1.06] tracking-[-0.028em] text-ink">
+              De los planos al café, <em class="font-normal italic">y del café al código.</em>
+            </h2>
+          </div>
+          <div class="lg:col-span-5 lg:pb-1.5" data-reveal style="--delay: 100ms">
+            <p class="text-[0.98rem] leading-[1.8] text-graphite/90">
+              Tres etapas que conviven y se potencian. Cada una me dejó una forma de trabajar: el rigor de la escuela técnica, la precisión y la hospitalidad de la barra, y la lógica de los sistemas.
+            </p>
+            <p class="mt-5 flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-ink/65">
+              <span class="h-px w-6 bg-ink/30" aria-hidden="true"></span>
+              3 pilares · una misma mirada
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline mt-14 lg:mt-20">
+
+          <!-- 01 · Barista -->
+          <article class="timeline-item" data-reveal>
+            <div class="timeline-aside">
+              <span class="timeline-index" aria-hidden="true">01</span>
+              <p class="timeline-kicker">Gastronomía</p>
+              <p class="timeline-meta">3 años de experiencia<br>Formación certificada</p>
+            </div>
+            <div class="timeline-rail" aria-hidden="true"><span class="timeline-dot"></span></div>
+            <div class="timeline-card">
+              <div class="mb-5 flex items-center justify-between gap-4 lg:hidden">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">01 · Gastronomía</span>
+                <span class="rounded-full border border-ink/10 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink/65">3 años</span>
+              </div>
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 1 1 1 0 8h-1"/></svg>
+                </span>
+                <div>
+                  <h3 class="timeline-title">Barista de Especialidad</h3>
+                  <p class="timeline-subtitle">Del grano a la taza, con criterio y hospitalidad.</p>
+                </div>
+              </div>
+              <p class="timeline-desc">
+                Tres años de recorrido en distintas cafeterías, con formación certificada en Barista Inicial y Práctico. Me especializo en calibración, extracción y arte latte, y disfruto especialmente de trabajar la barra cuando el ritmo no da respiro.
+              </p>
+              <div class="timeline-lists">
+                <div>
+                  <h4 class="timeline-list-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    Aprendizajes
+                  </h4>
+                  <ul class="timeline-points">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Calibración de molinos y ajuste de extracción de espresso.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Texturizado de leche y arte latte para cada preparación.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gestión ágil de la barra y consistencia bajo presión.</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="timeline-list-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    Mi aporte
+                  </h4>
+                  <ul class="timeline-points">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atención cercana y criterio de calidad en cada taza.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Trabajo en equipo y adaptación a distintos estilos de servicio.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Compromiso con seguir perfeccionando el oficio.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 · Programación -->
+          <article class="timeline-item" data-reveal>
+            <div class="timeline-aside">
+              <span class="timeline-index" aria-hidden="true">02</span>
+              <p class="timeline-kicker">Programación</p>
+              <p class="timeline-meta">En formación universitaria<br>Enfoque Back-End</p>
+            </div>
+            <div class="timeline-rail" aria-hidden="true"><span class="timeline-dot"></span></div>
+            <div class="timeline-card">
+              <div class="mb-5 flex items-center justify-between gap-4 lg:hidden">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">02 · Programación</span>
+                <span class="rounded-full border border-ink/10 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink/65">En curso</span>
+              </div>
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                </span>
+                <div>
+                  <h3 class="timeline-title">Estudiante de Programación &amp; Ciberseguridad</h3>
+                  <p class="timeline-subtitle">Enfoque Back-End: lógica, datos y sistemas seguros.</p>
+                </div>
+              </div>
+              <p class="timeline-desc">
+                Actualmente curso la Tecnicatura en Programación. Mi foco está en entender cómo funcionan los sistemas por dentro: la lógica que los sostiene, la arquitectura de servidores, el diseño de bases de datos y los principios de seguridad informática.
+              </p>
+              <div class="timeline-lists">
+                <div>
+                  <h4 class="timeline-list-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    Aprendizajes
+                  </h4>
+                  <ul class="timeline-points">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Lógica de programación y fundamentos de desarrollo <span class="whitespace-nowrap">Back-End</span>.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Bases de datos y desarrollo web con HTML, CSS y JavaScript.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Principios de Ciberseguridad y buenas prácticas.</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="timeline-list-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    Mi aporte
+                  </h4>
+                  <ul class="timeline-points">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Pensamiento lógico y resolución ordenada de problemas.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Curiosidad constante y aprendizaje autodidacta.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mirada preventiva sobre seguridad, orden y calidad.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · Formación técnica -->
+          <article class="timeline-item" data-reveal>
+            <div class="timeline-aside">
+              <span class="timeline-index" aria-hidden="true">03</span>
+              <p class="timeline-kicker">Formación técnica</p>
+              <p class="timeline-meta">6 años de escuela técnica<br>Maestro Mayor de Obras</p>
+            </div>
+            <div class="timeline-rail" aria-hidden="true"><span class="timeline-dot"></span></div>
+            <div class="timeline-card">
+              <div class="mb-5 flex items-center justify-between gap-4 lg:hidden">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">03 · Formación técnica</span>
+                <span class="rounded-full border border-ink/10 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink/65">6 años</span>
+              </div>
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+                </span>
+                <div>
+                  <h3 class="timeline-title">Maestro Mayor de Obras</h3>
+                  <p class="timeline-subtitle">Formación técnica en construcciones, planos y pensamiento estructural.</p>
+                </div>
+              </div>
+              <p class="timeline-desc">
+                Seis años de escuela técnica en la orientación Maestro Mayor de Obras me dieron una base sólida en dibujo técnico, elaboración e interpretación de planos y planificación estructural. Ahí incorporé una forma de mirar: entender el conjunto antes de resolver cada pieza.
+              </p>
+              <div class="timeline-lists">
+                <div>
+                  <h4 class="timeline-list-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    Aprendizajes
+                  </h4>
+                  <ul class="timeline-points">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Elaboración e interpretación de planos y dibujo técnico.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Planificación estructural y precisión milimétrica.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Resolución analítica de problemas.</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="timeline-list-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    Mi aporte
+                  </h4>
+                  <ul class="timeline-points">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Visión sistémica: entiendo cómo encajan las partes.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Rigor, método y atención al detalle.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Criterio para priorizar y resolver con precisión.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <!-- ============================================================
+         HABILIDADES / QUÉ APORTO
+         ============================================================ -->
+    <section id="habilidades" class="section-pad relative overflow-hidden bg-mist" aria-labelledby="skills-title">
+      <div class="container-x">
+        <div class="mx-auto max-w-[48rem] text-center" data-reveal>
+          <p class="section-label section-label--center justify-center">03 — Habilidades</p>
+          <h2 id="skills-title" class="heading-balance mt-5 font-serif text-[clamp(2.5rem,4.6vw,4.1rem)] font-medium leading-[1.06] tracking-[-0.028em] text-ink">
+            Qué aporto <em class="font-normal italic">a un equipo.</em>
+          </h2>
+          <p class="mx-auto mt-5 max-w-[38rem] text-[0.98rem] leading-[1.8] text-graphite/90">
+            Tres bloques que se potencian entre sí: el oficio de la barra, la lógica del desarrollo y una forma técnica de resolver problemas.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-7">
+
+          <!-- Café -->
+          <div data-reveal>
+            <article class="skill-card">
+              <div class="skill-top">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 1 1 1 0 8h-1"/></svg>
+                </span>
+                <span class="skill-index" aria-hidden="true">01</span>
+              </div>
+              <h3 class="skill-title">Café de especialidad &amp; Gastronomía</h3>
+              <p class="skill-desc">
+                El oficio de la barra: criterio para calibrar y extraer, sensibilidad para texturizar la leche y hospitalidad para que cada servicio sea una buena experiencia.
+              </p>
+              <div class="skill-tags" role="group" aria-label="Habilidades de café y gastronomía">
+                <span class="skill-tag">Extracción de espresso</span>
+                <span class="skill-tag">Calibración de molinos</span>
+                <span class="skill-tag">Texturizado de leche</span>
+                <span class="skill-tag">Arte latte</span>
+                <span class="skill-tag">Atención al cliente</span>
+                <span class="skill-tag">Gestión de barra</span>
+                <span class="skill-tag">Trabajo en equipo bajo presión</span>
+              </div>
+              <p class="skill-foot">Se entrena todos los días</p>
+            </article>
+          </div>
+
+          <!-- Back-End -->
+          <div data-reveal style="--delay: 100ms">
+            <article class="skill-card skill-card--dark">
+              <svg class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 opacity-[0.08]" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <circle cx="100" cy="100" r="86" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 7"/>
+              </svg>
+              <div class="skill-top">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+                <span class="skill-index" aria-hidden="true">02</span>
+              </div>
+              <h3 class="skill-title">Programación <span class="whitespace-nowrap">Back-End</span> &amp; Seguridad</h3>
+              <p class="skill-desc">
+                La lógica detrás de los sistemas: fundamentos de desarrollo, datos y seguridad, con una mirada puesta en construir soluciones ordenadas y confiables.
+              </p>
+              <div class="skill-tags" role="group" aria-label="Habilidades de programación y seguridad">
+                <span class="skill-tag">Lógica de programación</span>
+                <span class="skill-tag">Fundamentos Back-End</span>
+                <span class="skill-tag">Bases de datos</span>
+                <span class="skill-tag">Desarrollo web (HTML/CSS/JS)</span>
+                <span class="skill-tag">Principios de Ciberseguridad</span>
+              </div>
+              <p class="skill-foot">En formación constante</p>
+            </article>
+          </div>
+
+          <!-- Técnicas y blandas -->
+          <div class="md:col-span-2 lg:col-span-1" data-reveal style="--delay: 200ms">
+            <article class="skill-card">
+              <div class="skill-top">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+                </span>
+                <span class="skill-index" aria-hidden="true">03</span>
+              </div>
+              <h3 class="skill-title">Pensamiento técnico &amp; Habilidades blandas</h3>
+              <p class="skill-desc">
+                La base de los planos aplicada a cualquier desafío: estructura, método y adaptabilidad para aprender rápido y resolver con precisión.
+              </p>
+              <div class="skill-tags" role="group" aria-label="Habilidades técnicas y blandas">
+                <span class="skill-tag">Elaboración e interpretación de planos</span>
+                <span class="skill-tag">Pensamiento estructural</span>
+                <span class="skill-tag">Adaptabilidad</span>
+                <span class="skill-tag">Aprendizaje continuo</span>
+                <span class="skill-tag">Atención al detalle</span>
+                <span class="skill-tag">Resolución analítica</span>
+              </div>
+              <p class="skill-foot">Se aplica en cada desafío</p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ============================================================
+         CONTACTO
+         ============================================================ -->
+    <section id="contacto" class="contact-section dark-surface" aria-labelledby="contact-title">
+      <div class="contact-grid-bg" aria-hidden="true"></div>
+      <div class="contact-glow" aria-hidden="true"></div>
+      <svg class="pointer-events-none absolute -right-32 -top-32 h-[34rem] w-[34rem] text-white sm:h-[42rem] sm:w-[42rem]" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <circle cx="300" cy="300" r="272" stroke="currentColor" stroke-opacity=".06" stroke-width="1.2"/>
+        <circle cx="300" cy="300" r="238" stroke="currentColor" stroke-opacity=".1" stroke-width="1.2" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <circle cx="300" cy="300" r="298" stroke="currentColor" stroke-opacity=".04" stroke-width="1.2"/>
+      </svg>
+
+      <div class="container-x relative">
+        <div class="grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-12">
+
+          <!-- Texto y canales -->
+          <div class="lg:col-span-6" data-reveal>
+            <p class="section-label section-label--light">04 — Contacto</p>
+            <h2 id="contact-title" class="heading-balance mt-5 font-serif text-[clamp(2.6rem,4.6vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.028em] text-white">
+              ¿Tomamos un café <em class="font-normal italic">o escribimos código?</em>
+            </h2>
+            <p class="mt-6 max-w-[32rem] text-[0.98rem] leading-[1.85] text-white/70">
+              Estoy abierto a nuevas oportunidades laborales en gastronomía de especialidad y a proyectos que me permitan seguir creciendo en <span class="whitespace-nowrap">Back-End</span>. Si querés proponerme algo, hacerme una consulta o simplemente charlar, escribime: te respondo lo antes posible.
+            </p>
+
+            <div class="mt-9 space-y-3 lg:mt-11">
+
+              <!-- Copiar email -->
+              <button type="button" id="copy-email" class="contact-channel contact-channel--copy" data-email="pd.rodrigo7@gmail.com">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <span class="min-w-0 flex-1 text-left">
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">Email</span>
+                  <span class="mt-1 block text-[0.93rem] font-medium leading-snug text-white">pd.rodrigo7@gmail.com</span>
+                </span>
+                <span class="copy-state" role="status" aria-live="polite">
+                  <span id="copy-default" class="copy-badge">
+                    Copiar
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  </span>
+                  <span id="copy-done" class="copy-badge copy-badge--done" hidden>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    ¡Email copiado!
+                  </span>
+                  <span id="copy-error" class="copy-badge copy-badge--error" hidden>Copialo manualmente</span>
+                </span>
+              </button>
+
+              <!-- GitHub -->
+              <a href="https://github.com/RODRIGO-float" target="_blank" rel="noopener noreferrer" class="contact-channel">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">GitHub</span>
+                  <span class="mt-1 block text-[0.93rem] font-medium leading-snug text-white">@RODRIGO-float</span>
+                </span>
+                <svg class="contact-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+
+              <!-- Discord -->
+              <a href="https://discord.com/users/1451088815375781921" target="_blank" rel="noopener noreferrer" class="contact-channel">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 0 0-4.8851-1.5152.0741.0741 0 0 0-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 0 0-.0785-.037 19.7363 19.7363 0 0 0-4.8852 1.515.0699.0699 0 0 0-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 0 0 .0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 0 0-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 0 1-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 0 1 .0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 0 1 .0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 0 1-.0066.1276 12.2986 12.2986 0 0 1-1.873.8914.0766.0766 0 0 0-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 0 0 .0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 0 0 .0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 0 0-.0312-.0286ZM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189Zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">Discord</span>
+                  <span class="mt-1 block text-[0.93rem] font-medium leading-snug text-white">Contacto directo</span>
+                </span>
+                <svg class="contact-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <div class="lg:col-span-6" data-reveal style="--delay: 120ms">
+            <div class="contact-form-card p-6 sm:p-8 lg:p-10">
+              <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-ink/65">Escribime</p>
+              <h3 class="heading-balance mt-4 font-serif text-[clamp(1.8rem,3vw,2.2rem)] font-medium leading-[1.16] tracking-[-0.02em] text-ink">
+                Contame <em class="font-normal italic">en qué puedo ayudarte.</em>
+              </h3>
+
+              <form id="contact-form" class="mt-7" action="mailto:pd.rodrigo7@gmail.com" method="post" enctype="text/plain" novalidate>
+                <div class="space-y-5">
+
+                  <div>
+                    <label for="field-name" class="field-label">Nombre</label>
+                    <input id="field-name" name="name" type="text" class="field-input" placeholder="Tu nombre" autocomplete="name" required>
+                    <p id="error-name" class="field-error" data-error-for="name" hidden>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                      <span>Escribí tu nombre (al menos 2 letras).</span>
+                    </p>
+                  </div>
+
+                  <div>
+                    <label for="field-email" class="field-label">Email</label>
+                    <input id="field-email" name="email" type="email" class="field-input" placeholder="nombre@correo.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required>
+                    <p id="error-email" class="field-error" data-error-for="email" hidden>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                      <span>Ingresá un email válido, por ejemplo: nombre@correo.com.</span>
+                    </p>
+                  </div>
+
+                  <div>
+                    <label for="field-message" class="field-label">Mensaje</label>
+                    <textarea id="field-message" name="message" class="field-input" rows="4" placeholder="Hola Rodrigo, te escribo porque…" required></textarea>
+                    <p id="error-message" class="field-error" data-error-for="message" hidden>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                      <span>Contame un poco más: escribí al menos 10 caracteres.</span>
+                    </p>
+                  </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-7 w-full">
+                  Enviar mensaje
+                  <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+
+                <p class="mt-3.5 text-center text-[0.72rem] leading-[1.6] text-graphite/80">
+                  Se abrirá tu app de correo con el mensaje listo para enviar.
+                </p>
+
+                <div id="form-status" class="form-status mt-5" role="status" aria-live="polite" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <p>
+                    Se abrió tu cliente de correo con el mensaje listo para enviar. Si no se abrió, escribime directo a
+                    <a href="mailto:pd.rodrigo7@gmail.com" class="font-semibold underline decoration-ink/30 underline-offset-2 transition-colors hover:decoration-ink">pd.rodrigo7@gmail.com</a>.
+                  </p>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer id="site-footer" data-page-region class="site-footer border-t border-white/10 text-white/55">
+    <div class="container-x flex flex-col items-center justify-between gap-4 py-7 text-center text-[12px] sm:flex-row sm:text-left">
+      <p>© <span data-year>2026</span> Rodrigo. Buenos Aires, Argentina.</p>
+      <p class="hidden md:block">Hecho con café, código y atención al detalle.</p>
+      <a href="#inicio" class="group inline-flex min-h-[2.75rem] items-center gap-2 font-medium text-white/75 transition-colors hover:text-white">
+        Volver arriba
+        <span class="grid h-7 w-7 place-items-center rounded-full border border-white/15 transition-all group-hover:-translate-y-0.5 group-hover:border-white/40" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    (() => {
+      'use strict';
+
+      const doc = document;
+      const root = doc.documentElement;
+      const header = doc.getElementById('site-header');
+      const navLinks = Array.from(doc.querySelectorAll('[data-nav-link]'));
+      const sections = Array.from(doc.querySelectorAll('main section[id]'));
+
+      /* ------------------------------------------------------------
+         Header: fondo al hacer scroll + enlace activo
+         ------------------------------------------------------------ */
+      let scrollTicking = false;
+
+      function updateScrollState() {
+        scrollTicking = false;
+        if (!header) return;
+
+        const y = window.scrollY || window.pageYOffset || 0;
+        header.classList.toggle('is-scrolled', y > 12);
+
+        if (!sections.length) return;
+
+        const probe = y + header.offsetHeight + Math.min(window.innerHeight * 0.28, 220);
+        let currentId = sections[0].id;
+
+        sections.forEach((section) => {
+          const top = section.getBoundingClientRect().top + y;
+          if (top <= probe) currentId = section.id;
+        });
+
+        if (window.innerHeight + y >= root.scrollHeight - 8) {
+          currentId = sections[sections.length - 1].id;
+        }
+
+        navLinks.forEach((link) => {
+          const isActive = link.getAttribute('href') === '#' + currentId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function requestScrollUpdate() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollState);
+      }
+
+      window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+      window.addEventListener('resize', requestScrollUpdate, { passive: true });
+      window.addEventListener('load', updateScrollState);
+      updateScrollState();
+
+      /* ------------------------------------------------------------
+         Menú móvil accesible
+         ------------------------------------------------------------ */
+      const menuButton = doc.getElementById('menu-toggle');
+      const mobileMenu = doc.getElementById('mobile-menu');
+      const brandLink = doc.getElementById('brand-link');
+      const pageRegions = Array.from(doc.querySelectorAll('[data-page-region]'));
+      const desktopQuery = window.matchMedia('(min-width: 1024px)');
+      let menuOpen = false;
+      let menuFocusTimer = null;
+
+      function setMenu(open, moveFocus) {
+        if (!menuButton || !mobileMenu) return;
+
+        if (menuOpen === open) {
+          if (!open && moveFocus) menuButton.focus({ preventScroll: true });
+          return;
+        }
+
+        menuOpen = open;
+        window.clearTimeout(menuFocusTimer);
+
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+
+        if (header) header.classList.toggle('menu-open', open);
+        doc.body.classList.toggle('menu-open', open);
+
+        mobileMenu.classList.toggle('is-open', open);
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        mobileMenu.toggleAttribute('inert', !open);
+
+        pageRegions.forEach((region) => region.toggleAttribute('inert', open));
+
+        if (open) {
+          menuFocusTimer = window.setTimeout(() => {
+            if (!menuOpen) return;
+            const firstLink = mobileMenu.querySelector('a[href]');
+            if (firstLink) firstLink.focus({ preventScroll: true });
+          }, 160);
+        } else if (moveFocus) {
+          menuButton.focus({ preventScroll: true });
+        }
+      }
+
+      if (menuButton && mobileMenu) {
+        menuButton.addEventListener('click', () => setMenu(!menuOpen, false));
+
+        mobileMenu.addEventListener('click', (event) => {
+          if (event.target.closest('a')) setMenu(false, false);
+        });
+
+        if (brandLink) {
+          brandLink.addEventListener('click', () => {
+            if (menuOpen) setMenu(false, false);
+          });
+        }
+
+        const closeOnDesktop = (event) => {
+          if (event.matches && menuOpen) setMenu(false, false);
+        };
+
+        if (typeof desktopQuery.addEventListener === 'function') {
+          desktopQuery.addEventListener('change', closeOnDesktop);
+        } else if (typeof desktopQuery.addListener === 'function') {
+          desktopQuery.addListener(closeOnDesktop);
+        }
+
+        doc.addEventListener('keydown', (event) => {
+          if (!menuOpen) return;
+
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            setMenu(false, true);
+            return;
+          }
+
+          if (event.key !== 'Tab') return;
+
+          const candidates = [brandLink, menuButton, ...mobileMenu.querySelectorAll('a[href], button:not([disabled])')]
+            .filter(Boolean)
+            .filter((element) => element.getClientRects().length > 0);
+
+          if (!candidates.length) return;
+
+          const first = candidates[0];
+          const last = candidates[candidates.length - 1];
+
+          if (event.shiftKey && doc.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && doc.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------
+         Animaciones de aparición con Intersection Observer
+         ------------------------------------------------------------ */
+      const revealElements = Array.from(doc.querySelectorAll('[data-reveal]'));
+
+      if (revealElements.length) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          revealElements.forEach((element) => element.classList.add('is-visible'));
+        } else {
+          const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            });
+          }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -6% 0px'
+          });
+
+          revealElements.forEach((element) => revealObserver.observe(element));
+        }
+      }
+
+      /* ------------------------------------------------------------
+         Copiar email al portapapeles
+         ------------------------------------------------------------ */
+      const copyButton = doc.getElementById('copy-email');
+      const copyDefault = doc.getElementById('copy-default');
+      const copyDone = doc.getElementById('copy-done');
+      const copyError = doc.getElementById('copy-error');
+      let copyResetTimer = null;
+
+      async function writeClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (error) {
+            /* Seguimos con el método alternativo. */
+          }
+        }
+
+        try {
+          const previousFocus = doc.activeElement;
+          const helper = doc.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.top = '-9999px';
+          helper.style.left = '-9999px';
+          helper.style.opacity = '0';
+
+          doc.body.appendChild(helper);
+          helper.focus();
+          helper.select();
+          helper.setSelectionRange(0, helper.value.length);
+
+          const copied = doc.execCommand('copy');
+          doc.body.removeChild(helper);
+
+          if (previousFocus && typeof previousFocus.focus === 'function') {
+            previousFocus.focus({ preventScroll: true });
+          }
+
+          return copied;
+        } catch (error) {
+          return false;
+        }
+      }
+
+      if (copyButton && copyDefault && copyDone && copyError) {
+        const email = copyButton.dataset.email || 'pd.rodrigo7@gmail.com';
+
+        copyButton.addEventListener('click', async () => {
+          const copied = await writeClipboard(email);
+
+          window.clearTimeout(copyResetTimer);
+
+          copyDefault.hidden = true;
+          copyDone.hidden = !copied;
+          copyError.hidden = copied;
+
+          copyResetTimer = window.setTimeout(() => {
+            copyDefault.hidden = false;
+            copyDone.hidden = true;
+            copyError.hidden = true;
+          }, copied ? 2600 : 3600);
+        });
+      }
+
+      /* ------------------------------------------------------------
+         Formulario de contacto (mailto + validación accesible)
+         ------------------------------------------------------------ */
+      const form = doc.getElementById('contact-form');
+
+      if (form) {
+        const status = doc.getElementById('form-status');
+
+        const fields = {
+          name: {
+            input: doc.getElementById('field-name'),
+            error: doc.getElementById('error-name'),
+            isValid(value) { return value.trim().length >= 2; }
+          },
+          email: {
+            input: doc.getElementById('field-email'),
+            error: doc.getElementById('error-email'),
+            isValid(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()); }
+          },
+          message: {
+            input: doc.getElementById('field-message'),
+            error: doc.getElementById('error-message'),
+            isValid(value) { return value.trim().length >= 10; }
+          }
+        };
+
+        const fieldList = Object.values(fields);
+
+        function validateField(field) {
+          const valid = field.isValid(field.input.value);
+
+          field.input.classList.toggle('is-invalid', !valid);
+          field.input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+          field.error.hidden = valid;
+
+          if (valid) {
+            field.input.removeAttribute('aria-describedby');
+          } else {
+            field.input.setAttribute('aria-describedby', field.error.id);
+          }
+
+          return valid;
+        }
+
+        fieldList.forEach((field) => {
+          field.input.addEventListener('input', () => {
+            if (field.input.classList.contains('is-invalid')) validateField(field);
+          });
+
+          field.input.addEventListener('blur', () => {
+            if (field.input.value.trim() !== '' || field.input.classList.contains('is-invalid')) {
+              validateField(field);
+            }
+          });
+        });
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+
+          let firstInvalid = null;
+
+          fieldList.forEach((field) => {
+            if (!validateField(field) && !firstInvalid) firstInvalid = field.input;
+          });
+
+          if (firstInvalid) {
+            if (status) {
+              status.hidden = true;
+              status.classList.remove('is-visible');
+            }
+            firstInvalid.focus();
+            return;
+          }
+
+          const name = fields.name.input.value.trim();
+          const email = fields.email.input.value.trim();
+          const message = fields.message.input.value.trim();
+
+          const subject = 'Contacto desde tu portafolio — ' + name;
+          const body = 'Hola Rodrigo,\n\n' + message + '\n\n—\n' + name + '\n' + email;
+          const mailto = 'mailto:pd.rodrigo7@gmail.com'
+            + '?subject=' + encodeURIComponent(subject)
+            + '&body=' + encodeURIComponent(body);
+
+          if (status) {
+            status.hidden = false;
+            status.classList.remove('is-visible');
+            void status.offsetWidth;
+            status.classList.add('is-visible');
+          }
+
+          window.location.href = mailto;
+        });
+      }
+
+      /* ------------------------------------------------------------
+         Año dinámico en el footer
+         ------------------------------------------------------------ */
+      doc.querySelectorAll('[data-year]').forEach((element) => {
+        element.textContent = String(new Date().getFullYear());
+      });
+    })();
+  </script>
+</body>
+</html>
